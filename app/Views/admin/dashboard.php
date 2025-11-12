@@ -8,7 +8,7 @@
         <h4 class="alert-heading mb-0">
             Selamat Datang, <?= esc(session()->get('name') ?? 'Admin') ?>! 👋
         </h4>
-        <p class="mb-0">Senang melihat Anda kembali. Berikut adalah ringkasan untuk Wadhani Iwak hari ini.</p>
+        <p class="mb-0">Senang melihat Anda kembali. Berikut adalah ringkasan untuk Temari hari ini.</p>
     </div>
     <div class="row mt-4">
         

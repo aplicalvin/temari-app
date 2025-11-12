@@ -17,11 +17,12 @@
             <?= csrf_field() ?>
 
             <div class="mb-3">
-                <label for="wysiwyg-editor" class="form-label">Konten Halaman:</label>
+                <label for="wysiwyg-editor" class="form-label">Konten Halaman</label>
+                
                 <textarea id="wysiwyg-editor" name="about_content" rows="15">
-                    <?= esc($content) // 'esc' aman di sini karena editor akan me-render HTML-nya ?>
+                    <?= old('about_content', $content ?? '') // 'old()' lebih baik untuk repopulasi ?>
                 </textarea>
-            </div>
+                </div>
 
             <div class="d-flex justify-content-end">
                 <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
@@ -35,18 +36,26 @@
 
 
 <?= $this->section('scripts') ?>
-<script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
 
+<script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
 <script>
     document.addEventListener('DOMContentLoaded', () => {
-        tinymce.init({
-            selector: '#wysiwyg-editor',
-            plugins: 'lists link image table code help wordcount autoresize',
-            toolbar: 'undo redo | blocks | bold italic | alignleft aligncenter alignright | bullist numlist outdent indent | link image | table | code',
-            height: 500,
-            skin: (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'oxide-dark' : 'oxide'),
-            content_css: (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default')
-        });
+        // 2. Inisialisasi editor pada <textarea> Anda (Kode Anda sudah benar)
+        ClassicEditor
+            .create( document.querySelector( '#wysiwyg-editor' ), {
+                // 3. (Opsional) Konfigurasi toolbar
+                toolbar: [ 
+                    'heading', '|', 
+                    'bold', 'italic', 'link', '|',
+                    'bulletedList', 'numberedList', '|', 
+                    'outdent', 'indent', '|',
+                    'blockQuote', 'insertTable', '|', 
+                    'undo', 'redo' 
+                ]
+            } )
+            .catch( error => {
+                console.error( error );
+            } );
     });
 </script>
 <?= $this->endSection() ?>
